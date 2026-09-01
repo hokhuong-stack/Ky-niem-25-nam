@@ -6,7 +6,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Anh & Khương | Kỷ Niệm 25 Năm Ngày Cưới</title>
-<!-- Fonts - optimized for mobile -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -89,27 +88,28 @@
         padding-bottom: max(var(--padding-sm), env(safe-area-inset-bottom));
     }
 
+    /* Kuverten - Gjort kortere (halv højde) og centreret */
     .envelope-wrapper {
         position: relative;
         width: 100%;
         max-width: 400px;
         transform-style: preserve-3d;
-        min-height: 500px;
-        aspect-ratio: 1;
+        height: 240px; /* Perfekt rektangulær kuvert-højde */
+        margin: 0 auto;
     }
     
-    /* Kuvertens bagside - Mørkeblå */
+    /* Kuvertens bagside - Fylder nu hele den nye højde */
     .envelope-back {
         position: absolute;
         bottom: 0;
         left: 0;
         width: 100%;
-        height: 80%;
+        height: 100%;
         background: linear-gradient(to bottom, var(--blue-main) 0%, var(--blue-dark) 100%);
         border: 2px solid rgba(255, 255, 255, 0.2);
-        border-radius: 0 0 28px 28px;
+        border-radius: 16px;
         box-shadow: 
-            0 20px 60px rgba(0,0,0,0.3),
+            0 20px 60px rgba(0,0,0,0.4),
             inset 0 1px 0 rgba(255,255,255,0.2),
             0 0 30px rgba(74, 144, 226, 0.2);
         z-index: 3;
@@ -123,7 +123,7 @@
     .envelope-back::before {
         content: '';
         position: absolute;
-        bottom: 15%;
+        bottom: 40px;
         left: 5%;
         right: 5%;
         height: 2px;
@@ -145,17 +145,17 @@
         font-weight: 500;
     }
 
-    /* Kuvertens flab - Mørkeblå */
+    /* Kuvertens flab - Tilpasset den nye form */
     .envelope-flap {
         position: absolute;
-        top: 20%;
+        top: 0;
         left: 0;
         width: 100%;
-        height: 50%;
+        height: 60%;
         background: linear-gradient(135deg, var(--blue-light) 0%, var(--blue-main) 100%);
         border: 2px solid rgba(255, 255, 255, 0.2);
         border-bottom: none;
-        border-radius: 28px 28px 0 0;
+        border-radius: 16px 16px 0 0;
         clip-path: polygon(0 0, 100% 0, 50% 100%);
         transform-origin: top center;
         z-index: 5;
@@ -177,14 +177,14 @@
         opacity: 0.8;
     }
 
-    /* Voksforsegling - SØLV med A&K i mørkeblå */
+    /* Voksforsegling - Placeret perfekt på kuvertens nye spids */
     .seal {
         position: absolute;
-        top: 70%; /* Placeret præcis på spidsen af kuverten */
+        top: 60%; 
         left: 50%;
         transform: translate(-50%, -50%);
-        width: clamp(65px, 15vw, 85px); /* Lidt større så initialerne står flot */
-        height: clamp(65px, 15vw, 85px);
+        width: clamp(60px, 15vw, 80px); 
+        height: clamp(60px, 15vw, 80px);
         background: radial-gradient(circle at 30% 30%, #ffffff, var(--silver), var(--silver-dark));
         border: 3px solid var(--platinum);
         border-radius: 50%;
@@ -196,7 +196,6 @@
         font-weight: 700;
         font-size: clamp(1.2rem, 3vw, 1.6rem);
         color: var(--blue-dark);
-        /* Indgraveret (embossed) tekst-effekt */
         text-shadow: 1px 1px 0px rgba(255,255,255,0.9), -1px -1px 0px rgba(0,0,0,0.3);
         box-shadow: 
             0 8px 20px rgba(0, 0, 0, 0.4),
@@ -218,16 +217,19 @@
         text-shadow: none;
     }
 
-    /* Selve invitationskortet - MØRKEBLÅ */
+    /* Selve invitationskortet - Absolut centreret */
     .glass-card {
-        position: relative;
+        position: absolute; /* Gør at den kan centreres uafhængigt af kuvertens størrelse */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) translateY(60px) scale(0.9);
+        width: 100%;
         background: linear-gradient(135deg, rgba(44, 90, 160, 0.95) 0%, rgba(30, 58, 95, 0.95) 100%);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         border: 2px solid rgba(74, 144, 226, 0.3);
         border-radius: 28px;
         padding: clamp(var(--padding-md), 5vw, var(--padding-lg));
-        width: 100%;
         max-height: 85vh;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
@@ -238,7 +240,6 @@
         text-align: center;
         z-index: 4;
         opacity: 0;
-        transform: translateY(60px) scale(0.9);
         transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
         pointer-events: none;
     }
@@ -267,7 +268,7 @@
 
     .envelope-wrapper.is-open .glass-card {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translate(-50%, -50%) translateY(0) scale(1);
         pointer-events: auto;
         transition-delay: 0.3s;
     }
@@ -282,7 +283,6 @@
         z-index: 7;
     }
 
-    /* Partikler - SØLV */
     .particle {
         position: absolute;
         width: 5px;
@@ -350,34 +350,6 @@
         left: 20%;
     }
 
-    .info-box {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(74, 144, 226, 0.3);
-        border-radius: 16px;
-        padding: clamp(var(--padding-sm), 3vw, var(--padding-md));
-        margin-bottom: var(--padding-sm);
-        text-align: center;
-    }
-
-    .info-box strong {
-        font-weight: 600;
-        color: var(--blue-light);
-        display: block;
-        margin-bottom: var(--padding-xs);
-        letter-spacing: 1.5px;
-        font-size: clamp(0.65rem, 2vw, 0.75rem);
-        text-transform: uppercase;
-    }
-
-    .info-box span {
-        font-size: clamp(0.95rem, 3vw, 1.1rem);
-        font-family: 'Playfair Display', serif;
-        color: #fff;
-        display: block;
-        line-height: 1.5;
-        word-break: break-word;
-    }
-
     .action-buttons {
         display: flex;
         flex-direction: column;
@@ -409,7 +381,6 @@
         word-break: break-word;
     }
 
-    /* Knapper - Blå styling */
     .btn-primary {
         background: linear-gradient(135deg, #4a90e2, #2c5aa0);
         color: #fff;
@@ -487,12 +458,9 @@
             --padding-lg: 40px;
         }
         .perspective-container { padding: var(--padding-lg); }
-        .envelope-wrapper { min-height: 600px; }
-        .glass-card { max-height: 90vh; }
     }
 
     @media (min-width: 1024px) {
-        .envelope-wrapper { min-height: auto; aspect-ratio: auto; }
         .glass-card { max-height: none; overflow-y: visible; }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(44, 90, 160, 0.5); }
     }
@@ -534,7 +502,6 @@
                 <p>Bấm vô để mở</p>
             </div>
             
-            <!-- Voksforseglingen indsat her -->
             <div class="seal">A&K</div>
 
             <div class="particles" id="particles"></div>
@@ -597,7 +564,6 @@
             }
         }
 
-        // Prevent multiple rapid opens
         document.getElementById('invitationEnvelope').addEventListener('click', function(e) {
             if (this.classList.contains('is-open')) {
                 e.stopPropagation();
