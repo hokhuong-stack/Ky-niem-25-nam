@@ -1,104 +1,574 @@
-body {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    background-color: #f7f5f0;
-    color: #333333;
-    margin: 0;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Anh & Khương | Kỷ Niệm 25 Năm Ngày Cưới</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        /* Blå farver til kortet og kuverten */
+        --blue-dark: #1e3a5f;
+        --blue-main: #2c5aa0;
+        --blue-light: #4a90e2;
+        --blue-accent: #1a2a4f;
+        --blue-text: #0f1f3f;
+        --text-light: #f8fafc;
+        
+        /* Sølv, Grå og Platin detaljer til voksforsegling og partikler */
+        --silver: #c0c0c0;
+        --silver-light: #e8e8e8;
+        --silver-dark: #999999;
+        --platinum: #e5e4e2;
+        
+        /* Mobile-first spacing */
+        --padding-xs: 12px;
+        --padding-sm: 16px;
+        --padding-md: 24px;
+        --padding-lg: 32px;
+    }
 
-.invitation-container {
-    background: #ffffff;
-    padding: 40px;
-    max-width: 600px;
-    width: 100%;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    text-align: center;
-}
+    * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
 
-header h1 {
-    font-size: 28px;
-    color: #8c6d46;
-    margin-bottom: 8px;
-}
+    body, html {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        color: var(--text-light);
+        font-family: 'Montserrat', sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        overscroll-behavior: none;
+    }
 
-.subtitle {
-    font-size: 14px;
-    color: #777777;
-    margin-bottom: 30px;
-    font-style: italic;
-}
+    .bg-image {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('baggrund.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 0;
+        will-change: transform;
+    }
 
-.couple-section h2 {
-    font-size: 24px;
-    color: #2c2c2c;
-    margin-bottom: 15px;
-}
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(30,58,95,0.1) 0%, rgba(30,58,95,0.2) 100%);
+        z-index: 1;
+    }
 
-.couple-section p {
-    line-height: 1.6;
-    color: #555555;
-    margin-bottom: 30px;
-}
+    .perspective-container {
+        position: relative;
+        z-index: 2;
+        perspective: 1200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: var(--padding-sm);
+        padding-top: max(var(--padding-sm), env(safe-area-inset-top));
+        padding-bottom: max(var(--padding-sm), env(safe-area-inset-bottom));
+    }
 
-.details-section {
-    display: flex;
-    justify-content: space-around;
-    background: #faf8f5;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 30px;
-}
+    /* Kuverten - Gjort kortere (halv højde) og centreret */
+    .envelope-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        transform-style: preserve-3d;
+        height: 240px; /* Perfekt rektangulær kuvert-højde */
+        margin: 0 auto;
+    }
+    
+    /* Kuvertens bagside - Fylder nu hele den nye højde */
+    .envelope-back {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, var(--blue-main) 0%, var(--blue-dark) 100%);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        box-shadow: 
+            0 20px 60px rgba(0,0,0,0.4),
+            inset 0 1px 0 rgba(255,255,255,0.2),
+            0 0 30px rgba(74, 144, 226, 0.2);
+        z-index: 3;
+        transition: opacity 0.5s ease 0.8s, transform 0.8s ease 0.6s;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: var(--padding-sm);
+    }
 
-.detail-item strong {
-    display: block;
-    color: #8c6d46;
-    margin-bottom: 5px;
-}
+    .envelope-back::before {
+        content: '';
+        position: absolute;
+        bottom: 40px;
+        left: 5%;
+        right: 5%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        opacity: 0.8;
+    }
 
-.program-section {
-    text-align: left;
-    margin-bottom: 35px;
-}
+    .envelope-back p {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        color: #ffffff;
+        letter-spacing: 2px;
+        animation: pulseText 2s infinite;
+        cursor: pointer;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+        margin: 0;
+        padding: 0 var(--padding-sm);
+        text-align: center;
+        font-weight: 500;
+    }
 
-.program-section h3 {
-    text-align: center;
-    color: #8c6d46;
-    margin-bottom: 15px;
-}
+    /* Kuvertens flab - Tilpasset den nye form */
+    .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60%;
+        background: linear-gradient(135deg, var(--blue-light) 0%, var(--blue-main) 100%);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-bottom: none;
+        border-radius: 16px 16px 0 0;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top center;
+        z-index: 5;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        touch-action: manipulation;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 5px 15px rgba(0,0,0,0.2);
+    }
 
-.program-section ul {
-    list-style-type: none;
-    padding: 0;
-}
+    .envelope-flap::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+        opacity: 0.8;
+    }
 
-.program-section li {
-    padding: 8px 0;
-    border-bottom: 1px solid #eeeeee;
-    font-size: 14px;
-}
+    /* Voksforsegling - Placeret perfekt på kuvertens nye spids */
+    .seal {
+        position: absolute;
+        top: 60%; 
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: clamp(60px, 15vw, 80px); 
+        height: clamp(60px, 15vw, 80px);
+        background: radial-gradient(circle at 30% 30%, #ffffff, var(--silver), var(--silver-dark));
+        border: 3px solid var(--platinum);
+        border-radius: 50%;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: clamp(1.2rem, 3vw, 1.6rem);
+        color: var(--blue-dark);
+        text-shadow: 1px 1px 0px rgba(255,255,255,0.9), -1px -1px 0px rgba(0,0,0,0.3);
+        box-shadow: 
+            0 8px 20px rgba(0, 0, 0, 0.4),
+            inset 0 -2px 5px rgba(0,0,0,0.3),
+            inset 0 2px 5px rgba(255,255,255,0.5);
+        transition: all 0.5s ease;
+        cursor: pointer;
+        touch-action: manipulation;
+    }
 
-.btn-rsvp {
-    display: inline-block;
-    background-color: #8c6d46;
-    color: #ffffff;
-    padding: 12px 30px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: background 0.3s ease;
-}
+    .seal::before {
+        content: '✦';
+        position: absolute;
+        top: -15px;
+        animation: sparkle 2s infinite;
+        color: var(--platinum);
+        opacity: 0;
+        font-size: 1.2rem;
+        text-shadow: none;
+    }
 
-.btn-rsvp:hover {
-    background-color: #725635;
-}
+    /* Selve invitationskortet - Absolut centreret */
+    .glass-card {
+        position: absolute; /* Gør at den kan centreres uafhængigt af kuvertens størrelse */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) translateY(60px) scale(0.9);
+        width: 100%;
+        background: linear-gradient(135deg, rgba(44, 90, 160, 0.95) 0%, rgba(30, 58, 95, 0.95) 100%);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 2px solid rgba(74, 144, 226, 0.3);
+        border-radius: 28px;
+        padding: clamp(var(--padding-md), 5vw, var(--padding-lg));
+        max-height: 85vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: 
+            0 20px 60px rgba(30, 58, 95, 0.3),
+            inset 0 0 0 1px rgba(255,255,255,0.1),
+            0 0 40px rgba(74, 144, 226, 0.2);
+        text-align: center;
+        z-index: 4;
+        opacity: 0;
+        transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
+    }
 
-.rsvp-deadline {
-    font-size: 12px;
-    color: #888888;
-    margin-top: 12px;
-}
+    /* Animationer for åbning */
+    .envelope-wrapper.is-open .envelope-flap {
+        transform: rotateX(180deg);
+        opacity: 0;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease 0.4s;
+    }
+
+    .envelope-wrapper.is-open .seal {
+        transform: translate(-50%, -50%) scale(1.5) rotateZ(360deg);
+        opacity: 0;
+    }
+
+    .envelope-wrapper.is-open .seal::before {
+        animation: sparkleOpen 0.8s ease-out forwards;
+    }
+
+    .envelope-wrapper.is-open .envelope-back {
+        opacity: 0;
+        transform: translateY(50px);
+        pointer-events: none;
+    }
+
+    .envelope-wrapper.is-open .glass-card {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0) scale(1);
+        pointer-events: auto;
+        transition-delay: 0.3s;
+    }
+
+    .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 7;
+    }
+
+    .particle {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        background: var(--platinum);
+        border-radius: 50%;
+        pointer-events: none;
+        box-shadow: 0 0 4px rgba(255,255,255,0.8);
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.4rem, 5vw, 2.2rem);
+        margin: 0 0 var(--padding-xs) 0;
+        color: #fff;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        line-height: 1.1;
+        white-space: nowrap;
+        font-weight: 700;
+    }
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+        font-weight: 400;
+        font-style: italic;
+        color: #ffffff;
+        margin: 0 0 var(--padding-md) 0;
+        line-height: 1.4;
+    }
+
+    p {
+        font-size: clamp(0.85rem, 2.8vw, 0.95rem);
+        line-height: 1.7;
+        margin: 0 0 var(--padding-md) 0;
+        font-weight: 300;
+        color: #ffffff;
+        word-break: break-word;
+    }
+
+    p strong {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1rem, 3vw, 1.2rem);
+        margin: var(--padding-md) 0 var(--padding-sm) 0;
+        color: #fff;
+        position: relative;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-weight: 700;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        width: 60%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(74, 144, 226, 0.8), transparent);
+        bottom: -12px;
+        left: 20%;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: var(--padding-sm);
+        margin-top: var(--padding-md);
+        margin-bottom: var(--padding-md);
+    }
+
+    .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: clamp(16px, 3.5vw, 18px) clamp(16px, 2vw, 20px);
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+        border: none;
+        touch-action: manipulation;
+        min-height: 44px;
+        line-height: 1.2;
+        word-break: break-word;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #4a90e2, #2c5aa0);
+        color: #fff;
+        box-shadow: 0 10px 20px rgba(44, 90, 160, 0.4);
+        border: 1px solid rgba(74, 144, 226, 0.5);
+    }
+
+    .btn-primary:active {
+        transform: scale(0.95);
+        box-shadow: 0 5px 10px rgba(44, 90, 160, 0.4);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(74, 144, 226, 0.5);
+        color: #fff;
+    }
+
+    .btn-secondary:active {
+        transform: scale(0.95);
+        background: rgba(74, 144, 226, 0.2);
+    }
+
+    .footer {
+        margin-top: var(--padding-md);
+        margin-bottom: var(--padding-sm);
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(0.95rem, 3vw, 1.1rem);
+        color: #ffffff;
+        font-style: italic;
+        line-height: 1.6;
+    }
+
+    .footer strong {
+        display: block;
+        margin-top: var(--padding-sm);
+        font-size: clamp(1.2rem, 4vw, 1.5rem);
+        color: #fff;
+        font-style: normal;
+        font-weight: 700;
+    }
+
+    @keyframes pulseText {
+        0% { opacity: 0.5; }
+        50% { opacity: 1; }
+        100% { opacity: 0.5; }
+    }
+
+    @keyframes sparkle {
+        0%, 100% { opacity: 0; transform: translate(0, 0) scale(1); }
+        50% { opacity: 1; transform: translate(5px, -5px) scale(1.2); }
+    }
+
+    @keyframes sparkleOpen {
+        0% { opacity: 1; transform: translate(0, 0) scale(1); }
+        100% { opacity: 0; transform: translate(10px, -20px) scale(0.5); }
+    }
+
+    @keyframes floatUp {
+        from {
+            opacity: 1;
+            transform: translateY(0) translateX(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateY(-100px) translateX(var(--tx));
+        }
+    }
+
+    @media (min-width: 768px) {
+        :root {
+            --padding-xs: 14px;
+            --padding-sm: 20px;
+            --padding-md: 28px;
+            --padding-lg: 40px;
+        }
+        .perspective-container { padding: var(--padding-lg); }
+    }
+
+    @media (min-width: 1024px) {
+        .glass-card { max-height: none; overflow-y: visible; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(44, 90, 160, 0.5); }
+    }
+
+    @media (max-width: 380px) {
+        .glass-card { border-radius: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        body { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); }
+    }
+
+    @supports (padding: max(0px)) {
+        .perspective-container {
+            padding-left: max(var(--padding-sm), env(safe-area-inset-left));
+            padding-right: max(var(--padding-sm), env(safe-area-inset-right));
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="overlay"></div>
+    
+    <div class="perspective-container">
+        <div class="envelope-wrapper" id="invitationEnvelope" role="button" tabindex="0" onclick="openEnvelope()" onkeypress="handleKeyPress(event)">
+            
+            <div class="envelope-flap" aria-label="Bấm vô để mở"></div>
+            
+            <div class="envelope-back">
+                <p>Bấm vô để mở</p>
+            </div>
+            
+            <div class="seal">A&K</div>
+
+            <div class="particles" id="particles"></div>
+
+            <div class="glass-card" role="region" aria-label="Lời mời kỷ niệm 25 năm ngày cưới">
+                <h1>Kỷ Niệm 25 Năm</h1>
+                <h2>Trân trọng kính mời gia đình và các anh chị em đến dự tiệc kỷ niệm 25 năm đám cưới.</h2>
+                
+                <p>Tiệc sẽ được tổ chức tại TP. Cần Thơ, Việt Nam vào Tuần 29. Thông tin chi tiết sẽ cập nhật sau.</p>
+                
+                <p>Xin vui lòng trả lời trước ngày <strong>1/3/2027</strong> bằng cách bấm vào nút bên dưới.</p>
+                
+                <div class="action-buttons">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfH0WJslZGbjItCmj_7NZbFWnp1yv76aloJP6X041--tfvprw/viewform?usp=dialog" target="_blank" rel="noopener" class="btn btn-primary">Điền Form Ở Đây</a>
+                    <a href="https://photos.app.goo.gl/WTLYUEcQoZqZJGWF6" target="_blank" rel="noopener" class="btn btn-secondary">Xem / Gửi Hình</a>
+                </div>
+                
+                <div class="footer">
+                    <strong>Anh & Khương</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            particlesContainer.innerHTML = '';
+            
+            const particleCount = 15;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const startX = Math.random() * 100;
+                const duration = 0.8 + Math.random() * 0.4;
+                const tx = (Math.random() - 0.5) * 200;
+                
+                particle.style.left = startX + '%';
+                particle.style.top = '50%';
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.animation = `floatUp ${duration}s ease-out forwards`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function openEnvelope() {
+            const envelope = document.getElementById('invitationEnvelope');
+            if (!envelope.classList.contains('is-open')) {
+                envelope.classList.add('is-open');
+                createParticles();
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openEnvelope();
+            }
+        }
+
+        document.getElementById('invitationEnvelope').addEventListener('click', function(e) {
+            if (this.classList.contains('is-open')) {
+                e.stopPropagation();
+            }
+        });
+    </script>
+</body>
+</html>
