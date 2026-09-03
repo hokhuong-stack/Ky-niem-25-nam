@@ -24,6 +24,7 @@
         --silver-light: #e8e8e8;
         --silver-dark: #999999;
         --platinum: #e5e4e2;
+        --silver-border: rgba(226, 232, 240, 0.45);
         
         /* Mobile-first spacing */
         --padding-xs: 12px;
@@ -73,6 +74,35 @@
         height: 100%;
         background: linear-gradient(to bottom, rgba(30,58,95,0.1) 0%, rgba(30,58,95,0.2) 100%);
         z-index: 1;
+    }
+
+    /* Diskret musikkontrol-knap i hjørnet */
+    .music-toggle {
+        position: fixed;
+        top: max(20px, env(safe-area-inset-top));
+        right: max(20px, env(safe-area-inset-right));
+        z-index: 100;
+        background: rgba(30, 58, 95, 0.85);
+        border: 1px solid var(--silver-border);
+        color: var(--silver-light);
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: none; /* Vises først når kuverten åbnes */
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .music-toggle:hover {
+        background: rgba(44, 90, 160, 0.95);
+        color: #ffffff;
     }
 
     .perspective-container {
@@ -219,7 +249,7 @@
 
     /* Selve invitationskortet - Absolut centreret */
     .glass-card {
-        position: absolute; /* Gør at den kan centreres uafhængigt af kuvertens størrelse */
+        position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%) translateY(60px) scale(0.9);
@@ -492,6 +522,12 @@
 <body>
     <div class="bg-image"></div>
     <div class="overlay"></div>
+
+    <!-- Lydafspiller og musikkontrol-knap -->
+    <audio id="bg-music" src="the-horizon-line.mp3" preload="auto" loop></audio>
+    <button id="musicToggleBtn" class="music-toggle" onclick="toggleMusic()">
+        <span id="musicIcon">🔊</span> <span id="musicText">Nhạc: Bật</span>
+    </button>
     
     <div class="perspective-container">
         <div class="envelope-wrapper" id="invitationEnvelope" role="button" tabindex="0" onclick="openEnvelope()" onkeypress="handleKeyPress(event)">
@@ -554,6 +590,34 @@
             if (!envelope.classList.contains('is-open')) {
                 envelope.classList.add('is-open');
                 createParticles();
+
+                // Start musikken når kuverten åbnes
+                const music = document.getElementById('bg-music');
+                const toggleBtn = document.getElementById('musicToggleBtn');
+                if (music) {
+                    music.volume = 0.5;
+                    music.play().then(() => {
+                        toggleBtn.style.display = 'flex';
+                    }).catch(e => {
+                        console.log("Autoplay blokeret:", e);
+                    });
+                }
+            }
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+
+            if (music.paused) {
+                music.play();
+                icon.innerText = "🔊";
+                text.innerText = "Nhạc: Bật";
+            } else {
+                music.pause();
+                icon.innerText = "🔇";
+                text.innerText = "Nhạc: Tắt";
             }
         }
 
